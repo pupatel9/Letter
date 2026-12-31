@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Asks search engines not to list the page. It does NOT make it private. -->
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <meta name="theme-color" content="#4d2a33">
+  <title>Our little universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <noscript><p class="noscript">Please switch on JavaScript to open this letter.</p></noscript>
+
+  <!-- 1. Cover -->
+  <header class="cover" id="cover">
+    <div class="cover__inner">
+      <h1 class="cover__title" data-text="cover.title"></h1>
+      <div class="envelope" aria-hidden="true">
+        <div class="envelope__back"></div>
+        <div class="envelope__sheet"><span data-text="herName"></span></div>
+        <div class="envelope__front"></div>
+        <div class="envelope__flap"></div>
+        <div class="envelope__seal"><span id="seal-initial"></span></div>
+      </div>
+      <p class="cover__invitation" data-text="cover.invitation"></p>
+      <button class="button" id="open-letter" type="button" data-text="cover.button"></button>
+    </div>
+  </header>
+
+  <div id="story" hidden>
+    <nav class="nav" aria-label="Sections">
+      <a href="#letter">Letter</a>
+      <a href="#photographs">Photos</a>
+      <a href="#memories">Videos</a>
+      <a href="#ending">Ending</a>
+      <span class="nav__progress" aria-hidden="true"></span>
+    </nav>
+
+    <main>
+      <!-- 2. Essay -->
+      <section class="letter" id="letter" tabindex="-1">
+        <p class="letter__opening reveal" data-text="opening"></p>
+        <div id="chapters"></div>
+      </section>
+
+      <!-- 3. Photographs -->
+      <section class="gallery" id="photographs">
+        <h2 class="section-title reveal">Photographs</h2>
+        <div class="gallery__grid" id="gallery"></div>
+      </section>
+
+      <!-- 4. Videos -->
+      <section class="memories" id="memories">
+        <h2 class="section-title reveal">Moments that move</h2>
+        <div class="memories__grid" id="videos"></div>
+      </section>
+
+      <!-- 5. Closing -->
+      <footer class="ending" id="ending">
+        <h2 class="section-title reveal" data-text="closing.title"></h2>
+        <div id="closing-message"></div>
+        <p class="ending__sign reveal"><span data-text="closing.signOff"></span><br><span data-text="yourName"></span></p>
+        <a class="ending__again" href="#letter">Read it again</a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="petals" aria-hidden="true"></div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photograph viewer">
+    <button class="lightbox__close" type="button">Close</button>
+    <figure>
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+    <div class="lightbox__controls">
+      <button type="button" data-step="-1">Previous</button>
+      <button type="button" data-step="1">Next</button>
+    </div>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+/* ========= 1. Design tokens (change the look here) ========= */
+:root {
+  --ivory: #fbf7f0;
+  --paper: #f2e9dd;
+  --blush: #e5c4bd;
+  --rosewood: #7c3f4c;
+  --plum: #4d2a33;
+  --sage: #7b8068;
+  --ink: #382a29;
+
+  --display: "Fraunces", Georgia, serif;
+  --body: "Newsreader", Georgia, serif;
+  --hand: "Caveat", "Segoe Print", cursive;
+
+  --measure: 36rem;
+  --gap: clamp(5rem, 14vw, 10rem);
+  --side: clamp(1.25rem, 6vw, 4rem);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+
+  /* paper grain, drawn in code so there is no image to load */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+}
+
+/* ========= 2. Base ========= */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--grain), var(--ivory);
+  color: var(--ink);
+  font: 400 clamp(1.125rem, 1.05rem + .35vw, 1.3125rem)/1.75 var(--body);
+  overflow-x: hidden;
+}
+body.is-sealed { overflow: hidden; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3 { font-family: var(--display); font-weight: 300; line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0 0 1.25em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--rosewood); outline-offset: 4px; }
+.noscript { position: fixed; inset: auto 0 0; z-index: 20; padding: 1rem; background: var(--ivory); text-align: center; }
+.section-title { font-size: clamp(2.25rem, 7vw, 4rem); margin-bottom: clamp(2rem, 6vw, 4rem); text-align: center; }
+
+/* ========= 3. Cover and envelope ========= */
+.cover {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 2rem var(--side);
+  text-align: center;
+  color: var(--ivory);
+  background: var(--grain), radial-gradient(circle at 50% 42%, #7c3f4c, var(--plum) 70%);
+}
+.cover__inner { display: grid; justify-items: center; gap: clamp(1.25rem, 3.5vh, 2.25rem); }
+.cover__title { font-size: clamp(2.75rem, 11vw, 6rem); font-style: italic; }
+.cover__invitation { margin: 0; font-family: var(--hand); font-size: 1.6rem; color: var(--blush); }
+.button {
+  padding: .8rem 2.2rem;
+  border: 1px solid var(--blush);
+  border-radius: 99px;
+  background: transparent;
+  transition: background .3s, color .3s;
+}
+.button:hover, .button:focus-visible { background: var(--ivory); color: var(--plum); }
+.cover :focus-visible { outline-color: var(--ivory); }
+
+.envelope {
+  --w: min(78vw, 340px, 52vh);
+  position: relative;
+  width: var(--w);
+  height: calc(var(--w) * .66);
+  margin-top: calc(var(--w) * .3);   /* room for the open flap */
+  perspective: 900px;
+  filter: drop-shadow(0 24px 28px rgba(30, 10, 15, .45));
+}
+.envelope > div { position: absolute; }
+.envelope__back { inset: 0; background: #cfa49d; border-radius: 4px; }
+.envelope__sheet {
+  inset: 7% 6%;
+  display: grid;
+  place-items: start center;
+  padding-top: 8%;
+  background: var(--grain), var(--ivory);
+  color: var(--plum);
+  font: 500 2.2rem var(--hand);
+  transition: transform .9s .55s var(--ease);
+}
+.envelope__front {
+  inset: 0;
+  background: var(--grain), var(--blush);
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+.envelope__flap {
+  inset: 0 0 45%;
+  background: var(--grain), #dcb5ae;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  transition: transform .7s var(--ease), z-index 0s .35s;
+  z-index: 2;
+}
+.envelope__seal {
+  left: 50%; top: 55%;
+  z-index: 3;
+  width: 19%; aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid; place-items: center;
+  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%;
+  background: radial-gradient(circle at 35% 30%, #9a5562, var(--rosewood) 55%, #5e2d38);
+  box-shadow: 0 2px 5px rgba(40, 10, 15, .4), inset 0 0 0 5px rgba(255, 255, 255, .07);
+  font: italic 300 1.6rem var(--display);
+  transition: opacity .3s, scale .3s;
+}
+.cover.is-opening .envelope__seal { opacity: 0; scale: 1.3; }
+.cover.is-opening .envelope__flap { transform: rotateX(180deg); z-index: -1; }
+.cover.is-opening .envelope__sheet { transform: translateY(-45%); }
+
+/* ========= 4. Navigation: bottom on phones, top on laptops ========= */
+.nav {
+  position: fixed;
+  z-index: 10;
+  left: 50%; translate: -50% 0;
+  bottom: max(.75rem, env(safe-area-inset-bottom));
+  display: flex;
+  overflow: hidden;
+  padding: 0 .5rem;
+  border: 1px solid rgba(124, 63, 76, .18);
+  border-radius: 99px;
+  background: rgba(251, 247, 240, .92);
+  backdrop-filter: blur(8px);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+.nav a { padding: .55rem .75rem .65rem; color: var(--ink); text-decoration: none; }
+.nav a[aria-current] { color: var(--rosewood); font-style: italic; }
+.nav__progress { position: absolute; inset: auto 0 0; height: 2px; background: var(--rosewood); transform-origin: left; transform: scaleX(0); }
+@media (min-width: 800px) { .nav { top: 1rem; bottom: auto; } .nav a { padding-inline: 1.1rem; } }
+
+/* ========= 5. Essay ========= */
+section, .ending { position: relative; padding: var(--gap) var(--side) 0; scroll-margin-top: 0; }
+.letter:focus { outline: none; }
+.letter__opening { max-width: 30rem; margin: 0 auto var(--gap); text-align: center; font: italic 300 clamp(1.6rem, 4.5vw, 2.25rem)/1.45 var(--display); color: var(--rosewood); }
+.chapter { max-width: var(--measure); margin: 0 auto var(--gap); }
+.chapter:last-child { margin-bottom: 0; }
+.chapter h2 { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: 1.5rem; }
+.chapter__number { display: block; font: 500 1.4rem var(--hand); color: var(--sage); margin-bottom: .5rem; }
+.chapter__first::first-letter { float: left; padding: .08em .1em 0 0; font: 300 3.6em/.82 var(--display); color: var(--rosewood); }
+.pull { margin: 3rem 0 0; padding: 2rem 0; border-block: 1px solid var(--blush); text-align: center; font: italic 300 clamp(1.5rem, 4vw, 2rem)/1.4 var(--display); color: var(--rosewood); }
+
+/* ========= 6. Gallery (scrapbook prints) ========= */
+.gallery { margin-top: var(--gap); padding-bottom: var(--gap); background: var(--grain), var(--paper); }
+.gallery__grid { max-width: 68rem; margin: auto; columns: 1; column-gap: 2.5rem; }
+@media (min-width: 640px)  { .gallery__grid { columns: 2; } }
+@media (min-width: 1000px) { .gallery__grid { columns: 3; } }
+.print { break-inside: avoid; margin: 0 auto 3rem; max-width: 24rem; }
+.print button {
+  --tilt: -1.6deg;
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: .75rem .75rem .5rem;
+  border: 0;
+  background: #fffdf9;
+  box-shadow: 0 1px 2px rgba(56, 42, 41, .15), 0 14px 30px -16px rgba(56, 42, 41, .45);
+  rotate: var(--tilt);
+  transition: rotate .45s var(--ease), translate .45s var(--ease), box-shadow .45s;
+}
+.print:nth-child(even) button { --tilt: 1.4deg; }
+.print button::before {   /* the tape */
+  content: ""; position: absolute; top: -.7rem; left: 50%;
+  width: 5.5rem; height: 1.5rem; translate: -50% 0; rotate: -2deg;
+  background: rgba(229, 196, 189, .75);
+}
+.print img, .print .missing { width: 100%; }
+.print__caption { display: block; padding: .5rem 0 .15rem; font: 500 1.45rem/1.2 var(--hand); }
+@media (hover: hover) {
+  .print button:hover { rotate: 0deg; translate: 0 -6px; box-shadow: 0 24px 40px -18px rgba(56, 42, 41, .5); }
+}
+.print button:active { rotate: 0deg; scale: .98; }
+
+/* shown when a file hasn't been added yet */
+.missing { display: grid; place-content: center; aspect-ratio: 4 / 5; padding: 1rem; background: linear-gradient(160deg, var(--blush), var(--paper)); color: var(--plum); text-align: center; font-size: .95rem; overflow-wrap: anywhere; }
+
+/* ========= 7. Videos ========= */
+.memories__grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 3.5rem; }
+.film { width: min(100%, 22rem); margin: 0; }
+.film__frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 11rem 11rem 4px 4px; background: var(--blush); }
+.film video, .film img, .film .missing { width: 100%; height: 100%; object-fit: cover; }
+.film__toggle { position: absolute; right: .75rem; bottom: .75rem; padding: .1rem 1rem; border: 0; border-radius: 99px; background: rgba(251, 247, 240, .9); font-size: .95rem; }
+.film figcaption { margin-top: .75rem; text-align: center; font: 500 1.5rem/1.3 var(--hand); }
+
+/* ========= 8. Ending ========= */
+.ending { margin-top: var(--gap); padding-bottom: 7rem; text-align: center; color: var(--ivory); background: var(--grain), linear-gradient(var(--plum), #3b1f27); }
+.ending #closing-message { max-width: var(--measure); margin: auto; }
+.ending__sign { margin-top: 3rem; font: 500 2rem/1.3 var(--hand); color: var(--blush); }
+.ending__again { display: inline-block; margin-top: 3rem; color: var(--ivory); font-size: 1rem; }
+
+/* ========= Lotus and rose petal background ========= */
+.cover, .letter, .gallery, .memories, .ending { position: relative; isolation: isolate; }
+.cover::before, .letter::before, .gallery::before, .memories::before, .ending::before {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("assets/decor/garden-left.svg") left top / var(--flower-size) repeat-y,
+    url("assets/decor/garden-right.svg") right top / var(--flower-size) repeat-y;
+  opacity: var(--flower-strength);
+}
+:root { --flower-size: 150px; --flower-strength: .42; }   /* raise for bolder flowers */
+.cover, .ending { --flower-strength: .28; }
+@media (min-width: 800px) { :root { --flower-size: 280px; } .letter, .gallery, .memories { --flower-strength: .6; } }
+
+/* ========= 9. Lightbox ========= */
+.lightbox { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 1rem; border: 0; background: rgba(45, 23, 29, .97); color: var(--ivory); }
+.lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+.lightbox figure { margin: 0; text-align: center; }
+.lightbox img { max-height: 70vh; max-height: 70dvh; margin: auto; }
+.lightbox figcaption { margin-top: .75rem; font: 500 1.6rem var(--hand); }
+.lightbox button { background: none; border: 0; padding: .5rem 1.25rem; text-decoration: underline; text-underline-offset: .25em; }
+.lightbox__close { position: absolute; top: .75rem; right: .5rem; }
+.lightbox :focus-visible { outline-color: var(--ivory); }
+
+/* ========= 10. Motion ========= */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+.petals { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+.petals i { position: absolute; top: -5vh; width: 11px; height: 15px; border-radius: 80% 0 80% 0; background: var(--blush); opacity: .55; animation: drift linear infinite; }
+@keyframes drift { to { transform: translate(8vw, 112vh) rotate(420deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  .petals { display: none; }
+}
