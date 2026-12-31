@@ -118,15 +118,15 @@ Day after day.`,
   // Put your pictures in assets/photos/ and list them here.
   // "alt" describes the picture for screen readers.
   photos: [
-    { src: `assets/photos/photo-01.jpg`, caption: `My Radha`, alt: `My Radha` },
-    { src: `assets/photos/photo-02.jpg`, caption: `My Grumpy Kid`, alt: `My Grumpy Kid` },
-    { src: `assets/photos/photo-03.jpg`, caption: `Safety Queen`, alt: `Safety Queen` },
+    { src: `assets/photos/photo-01.JPG`, caption: `My Radha`, alt: `My Radha` },
+    { src: `assets/photos/photo-02.JPG`, caption: `My Grumpy Kid`, alt: `My Grumpy Kid` },
+    { src: `assets/photos/photo-03.JPG`, caption: `Safety Queen`, alt: `Safety Queen` },
   ],
 
   // Short MP4 clips (H.264). "poster" is the still shown before playing.
   videos: [
-    { src: `assets/videos/memory-01.mp4`, poster: `assets/photos/memory-01-poster.jpg`, caption: `Radha and her flip, Mesmerising❤️` },
-    { src: `assets/videos/memory-02.mp4`, poster: `assets/photos/memory-02-poster.jpg`, caption: `Her Garba Look! Absolutely Beautiful😍` },
+    { src: `assets/videos/memory-01.MP4`, poster: `assets/photos/memory-01-poster.jpg`, caption: `Radha and her flip, Mesmerising❤️` },
+    { src: `assets/videos/memory-02.MP4`, poster: `assets/photos/memory-02-poster.jpg`, caption: `Her Garba Look! Absolutely Beautiful😍` },
   ],
 
   closing: {
